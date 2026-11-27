@@ -17,12 +17,12 @@ A **null_scan** é uma ferramenta CLI (linha de comando) desenvolvida em Bash, o
 - **Análise de robots.txt:** Identifica diretórios "ocultos" que o administrador tenta esconder dos buscadores.
 - **Relatório HTML Automático:** Gera um dashboard visual moderno, contendo o impacto da falha e as instruções de remediação (como corrigir).
 
+## ⚠️ Aviso Ético
+Leia o nosso [Aviso Ético e Isenção de Responsabilidade completo aqui](SECURITY.md) antes de usar a ferramenta.
+
 ## 🛠️ Instalação e Uso
 
 1. Clone o repositório:
 ```bash
 git clone https://github.com/null-rd/null_scan.git
 cd null_scan
-
-## ⚠️ Aviso Ético
-Leia o nosso [Aviso Ético e Isenção de Responsabilidade completo aqui](SECURITY.md) antes de usar a ferramenta.
