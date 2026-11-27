@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>null_scan v9.0 - classicseguroseplanos.com.br</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #0d1117; color: #c9d1d9; margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; padding: 30px 20px; border-bottom: 2px solid #30363d; margin-bottom: 30px; background: linear-gradient(180deg, #161b22 0%, #0d1117 100%); border-radius: 8px; }
+        .logo { max-width: 150px; border-radius: 50%; margin-bottom: 15px; box-shadow: 0 0 20px rgba(88, 166, 255, 0.2); }
+        h1 { color: #58a6ff; margin: 0; font-size: 2.2em; letter-spacing: -0.5px; }
+        .meta { color: #8b949e; font-size: 0.95em; margin-top: 10px; }
+        .card { background-color: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        h2 { color: #c9d1d9; font-size: 1.3em; margin-top: 0; border-bottom: 1px solid #30363d; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .status { padding: 12px 15px; border-radius: 6px; margin-bottom: 15px; border-left: 4px solid; font-weight: 500; font-size: 0.95em; }
+        .status-danger { background-color: rgba(248, 81, 73, 0.1); border-color: #f85149; color: #ff7b72; }
+        .status-warning { background-color: rgba(210, 153, 34, 0.1); border-color: #d29922; color: #e3b341; }
+        .status-safe { background-color: rgba(63, 185, 80, 0.1); border-color: #3fb950; color: #7ee787; }
+        .code { background-color: #010409; padding: 3px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #79c0ff; font-size: 0.9em; }
+        .fix { font-size: 0.9em; color: #8b949e; margin-top: 10px; display: block; border-top: 1px dashed #30363d; padding-top: 10px; }
+        .fix strong { color: #c9d1d9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://raw.githubusercontent.com/null-rd/null_scan/refs/heads/main/Logo.png" alt="NullSec Labs Logo" class="logo">
+            <h1>null_scan v9.0</h1>
+            <div class="meta">Auditoria de Segurança Web | NullSec Labs</div>
+            <div class="meta">Alvo: <strong>classicseguroseplanos.com.br</strong> | Data: 27/11/2026 13:54</div>
+        </div>
+        <div class="card">
+            <h2>🖥️ Infraestrutura</h2>
+            <p><strong>Servidor Web:</strong> <span class="code">LiteSpeed</span></p>
+        </div>
+        <div class="card">
+            <h2>📂 Exposição de Arquivos</h2>
+            <div class="status status-danger">⚠️ FALHA: Directory Listing (Index of) exposto na raiz.</div>
+            <p>Qualquer pessoa pode visualizar a lista de arquivos e pastas do servidor.</p>
+            <span class="fix"><strong>Como corrigir:</strong> Adicione a diretiva <code>Options -Indexes</code> no arquivo <code>.htaccess</code>.</span>
+            <div class="status status-danger">🚨 CRÍTICO: Arquivo exposto encontrado: <span class="code">/wp-config.php</span>.</div>
+            <span class="fix"><strong>Como corrigir:</strong> Remova o arquivo do diretório público imediatamente.</span>
+        </div>
+        <div class="card">
+            <h2>🤖 Diretórios Ocultos (robots.txt)</h2>
+            <div class="status status-safe">✅ Arquivo robots.txt não encontrado ou protegido.</div>
+        </div>
+        <div style="text-align: center; color: #8b949e; font-size: 0.85em; margin-top: 40px; border-top: 1px solid #30363d; padding-top: 20px;">
+            <p><strong>null_scan v9.0</strong> | Desenvolvido por <strong>null_rd</strong></p>
+            <p>© 2026 NullSec Labs - Todos os direitos reservados.</p>
+            <p>O uso desta ferramenta deve ser feito apenas com autorização legal.</p>
+        </div>
+    </div>
+</body>
+</html>

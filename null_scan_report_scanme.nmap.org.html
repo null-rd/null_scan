@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>null_scan Report - scanme.nmap.org</title>
+    <style>
+        :root { --primary: #00ffcc; --bg: #121212; --card: #1e1e1e; --text: #e0e0e0; --danger: #ff4444; --success: #00C851; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .header { text-align: center; padding: 30px; background: linear-gradient(90deg, #000000, #1a1a1a); border-bottom: 3px solid var(--primary); border-radius: 8px 8px 0 0; }
+        .header h1 { color: var(--primary); margin: 0; font-size: 2.5em; letter-spacing: 2px; }
+        .header p { color: #888; margin-top: 10px; font-size: 1.1em; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .card { background-color: var(--card); border-radius: 8px; padding: 25px; margin-top: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        h2 { color: var(--primary); border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 0; font-size: 1.5em; }
+        .status-box { display: flex; align-items: center; padding: 15px; border-radius: 6px; margin-bottom: 15px; }
+        .status-vuln { background-color: rgba(255, 68, 68, 0.1); border-left: 4px solid var(--danger); }
+        .status-ok { background-color: rgba(0, 200, 81, 0.1); border-left: 4px solid var(--success); }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8em; font-weight: bold; margin-right: 10px; }
+        .badge-danger { background-color: var(--danger); color: white; }
+        .badge-success { background-color: var(--success); color: white; }
+        .code { background-color: #000; padding: 3px 6px; border-radius: 4px; color: var(--primary); font-family: 'Courier New', monospace; }
+        .fix-text { color: var(--success); font-weight: bold; margin-top: 10px; display: block; }
+        .footer { text-align: center; margin-top: 40px; color: #666; font-size: 0.9em; padding-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>NULL_SCAN AUDIT</h1>
+            <p>Alvo: <strong>scanme.nmap.org</strong> | Ferramenta por null_rd (NullSec Labs)</p>
+            <p>Data: Fri Nov 27 13:23:59 -04 2026</p>
+        </div>
+        <div class="card">
+            <h2>1. Infraestrutura</h2>
+            <p><strong>Servidor:</strong> <span class="code">Apache/2.4.7 (Ubuntu)</span></p>
+        </div>
+        <div class="card">
+            <h2>2. Vulnerabilidades de Diretório</h2>
+            <div class="status-box status-vuln">
+                <span class="badge badge-danger">VULNERÁVEL</span>
+                <div>
+                    <strong>Directory Listing:</strong> <span class="code">/images/</span><br>
+                    <small>Qualquer pessoa pode listar e baixar os arquivos desta pasta.</small>
+                    <span class="fix-text">Solução: Adicione 'Options -Indexes' no .htaccess.</span>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>3. Exposição de Arquivos Sensíveis</h2>
+            <div class="status-box status-ok">
+                <span class="badge badge-success">SEGURO</span>
+                <div>Nenhum arquivo crítico exposto encontrado.</div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>4. Diretórios Ocultos (robots.txt)</h2>
+            <p>O arquivo robots.txt revela pastas que o administrador não quer que o Google veja:</p>
+            <pre style="background:#000; padding:15px; border-radius:5px; color:#888; overflow-x:auto;"><!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+<p>The requested URL /robots.txt was not found on this server.</p>
+<hr>
+<address>Apache/2.4.7 (Ubuntu) Server at scanme.nmap.org Port 80</address>
+</body></html></pre>
+        </div>
+        <div class="footer">
+            <p>Relatório gerado por <strong>null_scan v4.0</strong> - Desenvolvido por null_rd (NullSec Labs)</p>
+            <p>O uso desta ferramenta deve ser feito apenas com autorização legal.</p>
+        </div>
+    </div>
+</body>
+</html>
