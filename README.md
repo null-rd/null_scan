@@ -23,3 +23,6 @@ A **null_scan** é uma ferramenta CLI (linha de comando) desenvolvida em Bash, o
 ```bash
 git clone https://github.com/null-rd/null_scan.git
 cd null_scan
+
+## ⚠️ Aviso Ético
+Leia o nosso [Aviso Ético e Isenção de Responsabilidade completo aqui](SECURITY.md) antes de usar a ferramenta.
