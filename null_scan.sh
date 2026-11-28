@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # ==========================================
-# null_scan v9.0 (Branded Edition)
-# NullSec Labs
+# null_scan v11.0 (Final Edition)
+# Autor: null_rd (NullSec Labs)
 # ==========================================
 
 VERMELHO='\033[0;31m'
@@ -13,46 +13,32 @@ SEM_COR='\033[0m'
 
 if [ -z "$1" ]; then 
     clear
-    echo -e "${AZUL}==========================================${SEM_COR}"
-    echo -e "${VERDE}     null_scan v9.0 (by NullSec Labs)     ${SEM_COR}"
-    echo -e "${AZUL}==========================================${SEM_COR}"
-    echo -e "${VERMELHO}[!] Erro: Digite o domínio alvo.${SEM_COR}"
-    echo -e "Exemplo: ./null_scan.sh site.com.br"
+    echo -e "${AZUL}====================================================${SEM_COR}"
+    echo -e "${VERDE}     null_scan v11.0 (by NullSec Labs)             ${SEM_COR}"
+    echo -e "${AZUL}====================================================${SEM_COR}"
+    echo -e "${VERMELHO}[!] Erro: Digite a URL do alvo.${SEM_COR}"
+    echo -e "Exemplo: ./null_scan.sh https://site.com.br"
     exit 1
 fi
 
-TARGET=$1
+URL_ORIGINAL=$1
+TARGET=$(echo "$1" | sed -e 's|^[^/]*//||' -e 's|/.*$||')
 REPORT="relatorio_${TARGET}.html"
-EVIDENCE="evidencias_${TARGET}"
-
-# Cria a pasta de evidências
-mkdir -p "$EVIDENCE"
 
 clear
 echo -e "${AZUL}====================================================${SEM_COR}"
-echo -e "${VERDE}     _   _       _ _   ____                   ${SEM_COR}"
-echo -e "${VERDE}    | \ | |_   _| | | / ___|  ___ __ _ _ __    ${SEM_COR}"
-echo -e "${VERDE}    |  \| | | | | | | \___ \ / __/ _\` | '_ \   ${SEM_COR}"
-echo -e "${VERDE}    | |\  | |_| | | |  ___) | (_| (_| | | | |  ${SEM_COR}"
-echo -e "${VERDE}    |_| \_|\__,_|_|_| |____/ \___\__,_|_| |_|  ${SEM_COR}"
+echo -e "${VERDE}     null_scan v11.0 (by NullSec Labs)             ${SEM_COR}"
 echo -e "${AZUL}====================================================${SEM_COR}"
-echo -e "${AMARELO}[*] NullSec Labs - Auditoria de Segurança Web${SEM_COR}"
-echo -e "[*] Alvo: $TARGET"
-echo -e "[*] Iniciando varredura profunda...\n"
+echo -e "${AMARELO}[*] URL Alvo: $URL_ORIGINAL${SEM_COR}"
+echo -e "${AMARELO}[*] Domínio Base: $TARGET${SEM_COR}\n"
 
-# AQUI ENTRA A SUA LOGO
-# (Para não colocar um texto gigante de Base64 aqui, vou usar uma URL pública da sua imagem)
-# Se você subir a imagem no GitHub, pode trocar a URL abaixo pela sua.
-LOGO_URL="https://raw.githubusercontent.com/null-rd/null_scan/refs/heads/main/Logo.png"
-
-# Inicia o HTML
 cat << EOF > $REPORT
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>null_scan v9.0 - $TARGET</title>
+    <title>null_scan v11.0 - $TARGET</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #0d1117; color: #c9d1d9; margin: 0; padding: 20px; line-height: 1.6; }
         .container { max-width: 800px; margin: 0 auto; }
@@ -67,99 +53,90 @@ cat << EOF > $REPORT
         .status-warning { background-color: rgba(210, 153, 34, 0.1); border-color: #d29922; color: #e3b341; }
         .status-safe { background-color: rgba(63, 185, 80, 0.1); border-color: #3fb950; color: #7ee787; }
         .code { background-color: #010409; padding: 3px 6px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #79c0ff; font-size: 0.9em; }
-        .fix { font-size: 0.9em; color: #8b949e; margin-top: 10px; display: block; border-top: 1px dashed #30363d; padding-top: 10px; }
-        .fix strong { color: #c9d1d9; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <img src="$LOGO_URL" alt="NullSec Labs Logo" class="logo">
-            <h1>null_scan v9.0</h1>
+            <img src="https://raw.githubusercontent.com/null-rd/null_scan/refs/heads/main/Logo.png" alt="NullSec Labs Logo" class="logo">
+            <h1>null_scan v11.0</h1>
             <div class="meta">Auditoria de Segurança Web | NullSec Labs</div>
-            <div class="meta">Alvo: <strong>$TARGET</strong> | Data: $(date +"%d/%m/%Y %H:%M")</div>
+            <div class="meta">Alvo: <strong>$URL_ORIGINAL</strong> | Data: $(date +"%d/%m/%Y %H:%M")</div>
         </div>
 EOF
 
-# --- MÓDULO 1: Infraestrutura ---
-SERVER=$(curl -s -I -A "Mozilla/5.0" "http://$TARGET" | grep -i "Server:" | cut -d' ' -f2- | tr -d '\r')
-cat << EOF >> $REPORT
-        <div class="card">
-            <h2>🖥️ Infraestrutura</h2>
-            <p><strong>Servidor Web:</strong> <span class="code">${SERVER:-Oculto/Não identificado}</span></p>
-        </div>
-EOF
+echo -e "${AZUL}[1/4] Verificando Headers (OWASP)...${SEM_COR}"
+HEADERS=$(curl -s -I -A "Mozilla/5.0" "$URL_ORIGINAL")
+echo "        <div class='card'><h2>1. Headers de Segurança</h2>" >> $REPORT
 
-# --- MÓDULO 2: Diretórios e Arquivos ---
-cat << EOF >> $REPORT
-        <div class="card">
-            <h2>📂 Exposição de Arquivos</h2>
-EOF
+if echo "$HEADERS" | grep -qi "Content-Security-Policy"; then
+    echo "            <div class='status status-safe'>✅ CSP presente.</div>" >> $REPORT
+else
+    echo -e "${VERMELHO}    [!] CSP Ausente.${SEM_COR}"
+    echo "            <div class='status status-warning'>⚠️ Content-Security-Policy (CSP) ausente. Risco de XSS.</div>" >> $REPORT
+fi
 
-# Verifica o Index of na Raiz
-RESP=$(curl -s -w "\n%{http_code}" -A "Mozilla/5.0" "http://$TARGET/")
+if echo "$HEADERS" | grep -qi "X-Frame-Options"; then
+    echo "            <div class='status status-safe'>✅ X-Frame-Options presente.</div>" >> $REPORT
+else
+    echo -e "${VERMELHO}    [!] X-Frame-Options Ausente.${SEM_COR}"
+    echo "            <div class='status status-danger'>🚨 X-Frame-Options ausente. Risco de Clickjacking.</div>" >> $REPORT
+fi
+echo "        </div>" >> $REPORT
+
+echo -e "${AZUL}[2/4] Testando Injeção (SQLi)...${SEM_COR}"
+RESP=$(curl -s -w "\n%{http_code}" -A "Mozilla/5.0" "${URL_ORIGINAL}'")
 STATUS=$(echo "$RESP" | tail -n1)
 BODY=$(echo "$RESP" | head -n -1)
+echo "        <div class='card'><h2>2. Teste de Injeção</h2>" >> $REPORT
 
-if [ "$STATUS" == "200" ] && echo "$BODY" | grep -qi "Index of"; then
-    cat << EOF >> $REPORT
-            <div class="status status-danger">⚠️ FALHA: Directory Listing (Index of) exposto na raiz.</div>
-            <p>Qualquer pessoa pode visualizar a lista de arquivos e pastas do servidor.</p>
-            <span class="fix"><strong>Como corrigir:</strong> Adicione a diretiva <code>Options -Indexes</code> no arquivo <code>.htaccess</code>.</span>
-EOF
+if [ "$STATUS" == "500" ] || echo "$BODY" | grep -qiE "sql syntax|mysql_fetch|warning.*mysql"; then
+    echo -e "${VERMELHO}    [!] Possível SQLi detectada.${SEM_COR}"
+    echo "            <div class='status status-danger'>🚨 Possível SQL Injection na URL. (Erro 500 ou erro MySQL).</div>" >> $REPORT
 else
-    cat << EOF >> $REPORT
-            <div class="status status-safe">✅ A raiz do site não possui Directory Listing público.</div>
-EOF
+    echo "            <div class='status status-safe'>✅ Nenhum erro básico de SQL detectado.</div>" >> $REPORT
 fi
+echo "        </div>" >> $REPORT
 
-# Verifica arquivos específicos
-FILES=("/wp-config.php" "/.env" "/backup.sql")
+echo -e "${AZUL}[3/4] Caçando arquivos expostos...${SEM_COR}"
+echo "        <div class='card'><h2>3. Exposição de Arquivos</h2>" >> $REPORT
+FILES=("/.env" "/wp-config.php" "/backup.sql" "/.git/config")
+FOUND_FILE=0
 for FILE in "${FILES[@]}"; do
-    STATUS_FILE=$(curl -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" "http://$TARGET$FILE")
+    STATUS_FILE=$(curl -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" "https://$TARGET$FILE")
     if [ "$STATUS_FILE" == "200" ]; then
-        cat << EOF >> $REPORT
-            <div class="status status-danger">🚨 CRÍTICO: Arquivo exposto encontrado: <span class="code">$FILE</span>.</div>
-            <span class="fix"><strong>Como corrigir:</strong> Remova o arquivo do diretório público imediatamente.</span>
-EOF
+        echo -e "${VERMELHO}    [!] Exposto: $FILE${SEM_COR}"
+        echo "            <div class='status status-danger'>🚨 Arquivo exposto: <span class='code'>$FILE</span>.</div>" >> $REPORT
+        FOUND_FILE=1
     fi
 done
-echo "        </div>" >> $REPORT
-
-# --- MÓDULO 3: Robots.txt ---
-cat << EOF >> $REPORT
-        <div class="card">
-            <h2>🤖 Diretórios Ocultos (robots.txt)</h2>
-EOF
-
-ROBOTS=$(curl -s "http://$TARGET/robots.txt")
-if echo "$ROBOTS" | grep -qi "not found\|404\|<html"; then
-    cat << EOF >> $REPORT
-            <div class="status status-safe">✅ Arquivo robots.txt não encontrado ou protegido.</div>
-EOF
-else
-    cat << EOF >> $REPORT
-            <div class="status status-warning">⚠️ O robots.txt revela pastas internas.</div>
-            <pre style="background:#010409; padding:15px; border-radius:6px; color:#7ee787; font-family:monospace; overflow-x:auto; font-size:0.85em;">$(echo "$ROBOTS" | head -n 15)</pre>
-EOF
+if [ "$FOUND_FILE" == "0" ]; then
+    echo "            <div class='status status-safe'>✅ Nenhum arquivo sensível óbvio exposto.</div>" >> $REPORT
 fi
 echo "        </div>" >> $REPORT
 
-# Finaliza HTML
+echo -e "${AZUL}[4/4] Verificando Cookies...${SEM_COR}"
+COOKIES=$(curl -s -I -A "Mozilla/5.0" "$URL_ORIGINAL" | grep -i "Set-Cookie")
+echo "        <div class='card'><h2>4. Segurança de Cookies</h2>" >> $REPORT
+if echo "$COOKIES" | grep -qi "HttpOnly"; then
+    echo "            <div class='status status-safe'>✅ Cookie com flag HttpOnly.</div>" >> $REPORT
+else
+    echo "            <div class='status status-warning'>⚠️ Cookie sem flag HttpOnly. Risco de roubo de sessão.</div>" >> $REPORT
+fi
+echo "        </div>" >> $REPORT
+
 cat << EOF >> $REPORT
         <div style="text-align: center; color: #8b949e; font-size: 0.85em; margin-top: 40px; border-top: 1px solid #30363d; padding-top: 20px;">
-            <p><strong>null_scan v9.0</strong> | Desenvolvido por <strong>null_rd</strong></p>
+            <p><strong>null_scan v11.0</strong> | Desenvolvido por <strong>null_rd</strong></p>
             <p>© $(date +"%Y") NullSec Labs - Todos os direitos reservados.</p>
-            <p>O uso desta ferramenta deve ser feito apenas com autorização legal.</p>
         </div>
     </div>
 </body>
 </html>
 EOF
 
-# --- AUTO-SAVE ---
 mkdir -p /sdcard/Download
 cp $REPORT /sdcard/Download/
 
-echo -e "\n${VERDE}[*] Auditoria concluída com sucesso!${SEM_COR}"
+echo -e "\n${VERDE}[*] Auditoria concluída!${SEM_COR}"
 echo -e "${AMARELO}[*] Relatório salvo em: /sdcard/Download/$REPORT${SEM_COR}"
