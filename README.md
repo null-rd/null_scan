@@ -1,6 +1,6 @@
 <div align="center">
   <img src="https://raw.githubusercontent.com/null-rd/null_scan/refs/heads/main/Logo.png" alt="NullSec Labs Logo" width="200"/>
-  <h1>🚀 null_scan v9.0</h1>
+  <h1>🚀 null_scan v11.0</h1>
   <p><strong>Auditoria de Segurança Web Automatizada para Termux</strong></p>
   <p>Desenvolvido por <a href="https://linkedin.com/in/null-rd">null_rd</a> | NullSec Labs</p>
 </div>
