@@ -15,13 +15,12 @@ A **null_scan** é uma ferramenta CLI (linha de comando) desenvolvida em Bash, o
 - **Headers de Segurança:** Verifica a ausência de `Content-Security-Policy` (CSP), `X-Frame-Options` (Clickjacking) e `Strict-Transport-Security` (HSTS), exibindo a **prova real** (os headers retornados pelo servidor).
 - **Sessão e Cookies:** Testa cookies sem a flag `HttpOnly` e exibe o cookie vulnerável.
 - **Testes de Injeção:** Verifica falhas básicas de **SQL Injection**, **XSS Refletido**, **Command Injection** e **LFI (Local File Inclusion)**.
-- **CORS e Open Redirect:** Teste se o site aceita requisições de qualquer origem e se redireciona para sites externos.
+- **CORS e Open Redirect:** Testa se o site aceita requisições de qualquer origem e se redireciona para sites externos.
 - **Fuzzing de Diretórios:** Varre 30 caminhos comuns em busca de arquivos e pastas expostas (`.env`, `wp-config.php`, `backup.sql`, `/cpanel`, `/info.php`, etc). Retorna o status HTTP (200 ou 403).
 - **Relatório HTML Automático:** Gera um dashboard visual moderno e responsivo, contendo o **Resumo Executivo**, o **Detalhamento das Vulnerabilidades** (com Impacto, Prova e Remediação) e a lista de **Testes Realizados** (Seguro/Vulnerável).
 
-## ⚠️ Aviso Ético (Disclaimer)
-**Esta ferramenta foi criada estritamente para fins educacionais e testes de segurança autorizados (Pentest).** 
-O uso desta ferramenta para atacar alvos sem consentimento prévio mútuo e por escrito é ilegal. É de inteira responsabilidade do usuário final obedecer a todas as leis locais, estaduais e federais aplicáveis. O desenvolvedor (null_rd) e a NullSec Labs não assumem qualquer responsabilidade pelo uso indevido ou danos causados por este programa.
+## ⚠️ Aviso Ético
+Leia o nosso [Aviso Ético e Isenção de Responsabilidade completo aqui](SECURITY.md) antes de usar a ferramenta.
 
 ## 🛠️ Instalação e Uso
 
