@@ -17,7 +17,7 @@ A **null_scan** é uma ferramenta CLI em Bash, otimizada para rodar em Android v
 - **CVEs Contextuais:** Alerta para PHP 5.x/7.0–7.4 EOL, Apache 2.2/2.4 antigo e OpenSSL 1.0/1.1 antigo.
 - **Extração de `.DS_Store`:** Usa `strings` e parser Python (`ds-store`) para extrair nomes de arquivos vazados.
 - **SQL Injection Multi-DBMS:** Testa MySQL (`SLEEP(5)`), PostgreSQL (`pg_sleep(5)`) e MSSQL (`WAITFOR DELAY`).
-- **XSS Multi-Contexto:** Testa "><svg/onload=...> e '><img src=x onerror=...> (e verifica se o payload volta cru, sem escape HTML).
+- **XSS Multi-Contexto:** Testa `"><svg/onload=...>` e `'><img src=x onerror=...>` (e verifica se o payload volta cru, sem escape HTML).
 - **LFI com Wrapper:** Testa `php://filter/convert.base64-encode/resource=index.php`.
 - **Subdomínios Comuns:** Testa `admin`, `dev`, `staging`, `api`, `mail`, `vpn`, `test`, `beta`, `backup`, `git`, `db`, `portal`.
 - **Análise de JavaScript:** Lê até 10 arquivos `.js` e procura `api_key`, `firebase`, `stripe`, `recaptcha`, `google maps`.
