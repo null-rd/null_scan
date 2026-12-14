@@ -26,9 +26,8 @@ A **null_scan** é uma ferramenta CLI em Bash, otimizada para rodar em Android v
 - **Opção `--delay N`:** Pausa entre requisições para evitar bloqueio de WAF em rede móvel.
 - **Relatório HTML Dark:** Dashboard com Score ponderado (Crítica -15, Alta -10, Média -5, Baixa -2), severidade, impacto, prova e como corrigir.
 
-⚠️ Aviso Ético
-
-Leia o nosso Aviso Ético e Isenção de Responsabilidade completo aqui antes de usar a ferramenta.
+## ⚠️ Aviso Ético
+Leia o nosso [Aviso Ético e Isenção de Responsabilidade completo aqui](SECURITY.md) antes de usar a ferramenta.
 
 ## 🛠️ Instalação e Uso
 
