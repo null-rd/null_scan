@@ -5,6 +5,8 @@
   <p>Desenvolvido por <a href="https://linkedin.com/in/null-rd">null_rd</a> | NullSec Labs</p>
 </div>
 
+> 📖 **Artigo completo:** [null_scan: auditoria de segurança web automatizada no Termux](https://null-rd.github.io/null-scan.html) — o que a ferramenta faz, como instalar e como usar, no site oficial da NullSec Labs: https://null-rd.github.io
+
 ---
 
 ## 📖 Sobre a Ferramenta
