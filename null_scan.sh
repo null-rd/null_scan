@@ -583,6 +583,13 @@ if [ "$TOTAL_FALHAS" -gt 0 ]; then RESUMO_CLS="resumo-perigo"; else RESUMO_CLS="
 FALHAS_HTML="$HTML_FALHAS"; [ -z "$FALHAS_HTML" ] && FALHAS_HTML="<p style='color:#3fb950;'><b>Nenhuma vulnerabilidade identificada.</b></p>"
 DIRS_HTML="$HTML_DIRS"; [ -z "$DIRS_HTML" ] && DIRS_HTML="<li>Nenhum diretório/arquivo crítico encontrado.</li>"
 
+# Logo da Raposa do Vazio embutida no relatório (abre offline, sem depender de internet)
+LOGO_SRC="https://raw.githubusercontent.com/null-rd/null_scan/refs/heads/main/Logo.png"
+SCRIPT_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
+if [ -f "$SCRIPT_DIR/Logo.png" ] && command -v base64 >/dev/null 2>&1; then
+    LOGO_SRC="data:image/png;base64,$(base64 -w0 "$SCRIPT_DIR/Logo.png" 2>/dev/null)"
+fi
+
 cat << EOF > "$REPORT"
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -623,7 +630,7 @@ cat << EOF > "$REPORT"
 <body>
     <div class="container">
         <div class="header">
-            <img src="https://raw.githubusercontent.com/null-rd/null_scan/refs/heads/main/Logo.png" class="logo" alt="null_scan">
+            <img src="$LOGO_SRC" class="logo" alt="Raposa do Vazio — NullSec Labs">
             <h1>Relatório de Auditoria</h1>
             <p><strong>Alvo:</strong> $URL_ORIGINAL</p>
             <p><strong>Data:</strong> $(date +"%d/%m/%Y %H:%M")</p>
@@ -668,6 +675,7 @@ cat << EOF > "$REPORT"
         <div style="text-align: center; color: #8b949e; margin-top: 40px; font-size: 0.85em;">
             <p>Relatório gerado por <strong>null_scan v$VERSAO</strong></p>
             <p>© $(date +"%Y") NullSec Labs - null_rd</p>
+            <p>🦊 o vazio que observa · caça falhas, sem virar vilão</p>
         </div>
     </div>
 </body>
