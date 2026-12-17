@@ -37,3 +37,51 @@ Leia o nosso [Aviso Ético e Isenção de Responsabilidade completo aqui](SECURI
 ```bash
 git clone https://github.com/null-rd/null_scan.git
 cd null_scan
+```
+
+2. Instale as dependências (Termux):
+```bash
+pkg install -y curl python openssl coreutils binutils file
+```
+
+3. Dê permissão de execução:
+```bash
+chmod +x null_scan.sh
+```
+
+4. Rode a auditoria no site alvo:
+```bash
+./null_scan.sh https://site.com.br
+```
+
+5. Se o site tiver WAF ou a rede móvel estiver instável, use uma pausa entre as requisições:
+```bash
+./null_scan.sh https://site.com.br --delay 1
+```
+
+## 📄 Relatórios gerados
+
+Ao final da auditoria, a null_scan gera três arquivos (no Termux, salvos em `/sdcard/Download/`):
+
+- `relatorio_v35_<alvo>.html` — dashboard dark com a Nota de Segurança (0–100), severidade de cada falha, impacto, prova e como corrigir
+- `relatorio_v35_<alvo>.json` — os mesmos achados em JSON, para automação
+- `relatorio_v35_<alvo>.md` — resumo em Markdown, pronto para colar em issue ou mensagem
+
+A nota parte de 100 e desconta por falha encontrada: **Crítica −15, Alta −10, Média −5, Baixa −2**.
+
+## 💡 Exemplos
+
+```bash
+# Auditoria padrão
+./null_scan.sh https://loja.exemplo.com.br
+
+# Com pausa de 2s entre requisições (rede móvel / WAF sensível)
+./null_scan.sh https://loja.exemplo.com.br --delay 2
+```
+
+> ⚠️ **Use apenas em sites seus ou com autorização por escrito do dono.** A null_scan faz requisições ativas de teste; rodar contra terceiros sem permissão pode ser crime (art. 154-A do Código Penal). Veja o [Aviso Ético](SECURITY.md).
+
+---
+
+🦊 **NullSec Labs** — caça falhas, sem virar vilão.
+Site: https://null-rd.github.io · GitHub: https://github.com/null-rd · Instagram: @null_rdsec
